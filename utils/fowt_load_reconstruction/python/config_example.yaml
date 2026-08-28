@@ -1,0 +1,31 @@
+# Paths and constants — copy to config.yaml and edit
+
+wamit_5p: "../../examples/wamit/frc.5p"
+wamit_pnl: "../../examples/wamit/gdf.pnl"
+openfast_out: "../../examples/openfast/case.out"
+
+# WAMIT dimensionalization
+rho: 1025.0       # kg/m^3
+g: 9.80665        # m/s^2
+ulen: 1.0         # WAMIT ULEN [m] — must match .gdf
+
+panel_k: 42
+wave_beta: 0.0    # deg
+
+channels:
+  time: "Time"
+  wave: "Wave1Elev"
+  motion:
+    - PtfmSurge
+    - PtfmSway
+    - PtfmHeave
+    - PtfmRoll
+    - PtfmPitch
+    - PtfmYaw
+
+drop_start_s: 300
+drop_end_s: 60
+hpf_cutoff_hz: 0.005   # null to disable
+
+# OrcaFlex 11.4: export fairlead tension time series separately
+orcaflex_fairlead_export: null
