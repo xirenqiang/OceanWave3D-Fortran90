@@ -1,0 +1,6 @@
+numpy>=1.22
+PyYAML>=6.0
+matplotlib>=3.5
+
+# Optional: OpenFAST binary output
+# openfast-io>=3.5

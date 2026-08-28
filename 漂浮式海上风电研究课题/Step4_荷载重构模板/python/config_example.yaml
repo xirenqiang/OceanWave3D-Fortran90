@@ -1,0 +1,32 @@
+# Windows 本地路径 — 漂浮式海上风电研究课题
+# 根目录: C:\Users\xirenqiang\Desktop\漂浮式海上风电研究课题
+
+root: "C:/Users/xirenqiang/Desktop/漂浮式海上风电研究课题"
+
+wamit_5p: "${root}/输入数据/wamit/frc.5p"
+wamit_pnl: "${root}/输入数据/wamit/gdf.pnl"
+openfast_out: "${root}/输入数据/openfast/case.out"
+orcaflex_csv: "${root}/输入数据/orcaflex/fairlead1.csv"
+output_dir: "${root}/输出结果"
+
+rho: 1025.0
+g: 9.80665
+ulen: 1.0
+
+panel_k: 42
+wave_beta: 0.0
+
+channels:
+  time: "Time"
+  wave: "Wave1Elev"
+  motion:
+    - PtfmSurge
+    - PtfmSway
+    - PtfmHeave
+    - PtfmRoll
+    - PtfmPitch
+    - PtfmYaw
+
+drop_start_s: 300
+drop_end_s: 60
+hpf_cutoff_hz: 0.005
