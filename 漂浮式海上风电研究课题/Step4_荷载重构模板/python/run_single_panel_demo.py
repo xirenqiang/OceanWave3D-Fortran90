@@ -26,12 +26,19 @@ def main() -> None:
 
     cfg_path = Path(args.config)
     with open(cfg_path, encoding="utf-8") as f:
-        cfg = yaml.safe_load(f)
+        raw = f.read()
+    cfg = yaml.safe_load(raw)
 
-    base = cfg_path.parent
-    w5_path = (base / cfg["wamit_5p"]).resolve()
-    pnl_path = (base / cfg["wamit_pnl"]).resolve()
-    of_path = (base / cfg["openfast_out"]).resolve()
+    # Expand ${root} in path strings (Windows 本地目录)
+    root = cfg.get("root", "")
+    if root:
+        for key in ("wamit_5p", "wamit_pnl", "openfast_out", "orcaflex_csv", "output_dir"):
+            if key in cfg and isinstance(cfg[key], str):
+                cfg[key] = cfg[key].replace("${root}", root.replace("\\", "/"))
+
+    w5_path = Path(cfg["wamit_5p"])
+    pnl_path = Path(cfg["wamit_pnl"])
+    of_path = Path(cfg["openfast_out"])
 
     for p in (w5_path, pnl_path, of_path):
         if not p.is_file():
@@ -65,7 +72,9 @@ def main() -> None:
     ax.legend()
     ax.grid(True, alpha=0.3)
     fig.tight_layout()
-    out_png = base / f"panel_{panel_k}_pressure.png"
+    out_dir = Path(cfg.get("output_dir", cfg_path.parent))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_png = out_dir / f"panel_{panel_k}_pressure.png"
     fig.savefig(out_png, dpi=150)
     print(f"Peak |p| = {np.max(np.abs(result.p_total))/1e3:.2f} kPa")
     print(f"Plot saved: {out_png}")
